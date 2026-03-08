@@ -1658,6 +1658,14 @@ player.SetVar("piecePosition", 27);
 
 window.Script253 = function()
 {
+  window.db.ref("rooms/" + window.room + "/word").on("value", function(snapshot){
+    var player = GetPlayer();
+    player.SetVar("Word", snapshot.val());
+});
+}
+
+window.Script254 = function()
+{
   var player = GetPlayer();
 
 /* --- אם ה־RemainingWords_1 ריק: בונים תור חדש מעורבב (חד-פעמי לכל סבב) --- */
@@ -1698,7 +1706,15 @@ player.SetVar("CurrentWord", displayWord);
 player.SetVar("RemainingWords_1", remaining.join("|"));
 }
 
-window.Script254 = function()
+window.Script255 = function()
+{
+  var player = GetPlayer();
+var word = player.GetVar("Word");
+
+window.db.ref("rooms/" + window.room + "/word").set(word);
+}
+
+window.Script256 = function()
 {
   var player = GetPlayer();
 
@@ -1741,23 +1757,31 @@ player.SetVar("CurrentWord", displayWord);
 player.SetVar("RemainingWords_1", remaining.join("|"));
 }
 
-window.Script255 = function()
-{
-  window.db.ref("rooms/"+window.room+"/timer").set({
-start: Date.now(),
-duration: 60
-});
-}
-
-window.Script256 = function()
-{
-  window.db.ref("rooms/"+window.room+"/timer").set({
-start: Date.now(),
-duration: 60
-});
-}
-
 window.Script257 = function()
+{
+  var player = GetPlayer();
+var word = player.GetVar("Word");
+
+window.db.ref("rooms/" + window.room + "/word").set(word);
+}
+
+window.Script258 = function()
+{
+  window.db.ref("rooms/"+window.room+"/timer").set({
+start: Date.now(),
+duration: 60
+});
+}
+
+window.Script259 = function()
+{
+  window.db.ref("rooms/"+window.room+"/timer").set({
+start: Date.now(),
+duration: 60
+});
+}
+
+window.Script260 = function()
 {
   var player = GetPlayer();
 
@@ -1801,7 +1825,7 @@ player.SetVar("CurrentWord", displayWord);
 player.SetVar("RemainingWords_1", remaining.join("|"));
 }
 
-window.Script258 = function()
+window.Script261 = function()
 {
   var player = GetPlayer();
 var currentWord = player.GetVar("CurrentWord");
